@@ -11,7 +11,6 @@
 #ifndef _PHAL_SPI_H
 #define _PHAL_SPI_H
 
-#include <stdbool.h>
 #include <stddef.h>
 
 #include "common/phal_L4/dma/dma.h"

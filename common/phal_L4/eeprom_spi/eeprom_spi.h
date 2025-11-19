@@ -23,7 +23,6 @@
 #include "common/common_defs/common_defs.h"
 #include "common/phal_L4/gpio/gpio.h"
 #include "common/phal_L4/spi/spi.h"
-#include "stdbool.h"
 #include "stddef.h"
 
 // Defines

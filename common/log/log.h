@@ -37,7 +37,7 @@ int debug_printf(const char* fmt, ...);
         i = vsnprintf(buffer, sizeof(buffer), fmt, args); \
         va_end(args); \
 \
-        _iodev_write((HANDLEPTR), buffer, MIN(i, (int)(sizeof(buffer) - 1))); \
+        _iodev_write((HANDLEPTR), buffer, min_int32(i, (int)(sizeof(buffer) - 1))); \
 \
         return i; \
     }

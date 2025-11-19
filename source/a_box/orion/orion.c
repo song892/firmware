@@ -1,7 +1,5 @@
 #include "orion.h"
 
-#include <stdbool.h>
-
 #include "can_parse.h"
 #include "common/faults/faults.h"
 #include "common_defs.h"
@@ -81,10 +79,10 @@ void orionChargePeriodic() {
         elcon_charge_enable = true;
 
         //user_charge_current_request = 10;
-        charge_current_req = MIN(can_data.orion_info_charger.pack_ccl, user_charge_current_request);
+        charge_current_req = min_uint16(can_data.orion_info_charger.pack_ccl, user_charge_current_request);
 
         //user_charge_voltage_request = 314;
-        charge_voltage_req = MIN(user_charge_voltage_request, MAX_VOLT); // Hard limit, don't overcharge
+        charge_voltage_req = min_uint16(user_charge_voltage_request, MAX_VOLT); // Hard limit, don't overcharge
         charge_voltage_req *= 10;
         charge_current_req *= 10;
 

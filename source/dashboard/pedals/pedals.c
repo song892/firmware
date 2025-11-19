@@ -1,6 +1,5 @@
 #include "pedals.h"
 //#include "common/phal/flash.h"
-#include <stdint.h>
 
 #include "can_parse.h"
 #include "common/faults/faults.h"
@@ -81,10 +80,10 @@ void pedalsPeriodic(void) {
     setFault(ID_BSE_FAULT, PHAL_readGPIO(BRK_FAIL_TAP_GPIO_Port, BRK_FAIL_TAP_Pin));
 
     // Hard clamp the raw values to the min and max values to account for physical limits
-    uint16_t t1_clamped = CLAMP(t1_raw, pedal_calibration.t1_min, pedal_calibration.t1_max);
-    uint16_t t2_clamped = CLAMP(t2_raw, pedal_calibration.t2_min, pedal_calibration.t2_max);
-    uint16_t b1_clamped = CLAMP(b1_raw, pedal_calibration.b1_min, pedal_calibration.b1_max);
-    uint16_t b2_clamped = CLAMP(b2_raw, pedal_calibration.b2_min, pedal_calibration.b2_max);
+    uint16_t t1_clamped = clamp_uint16(t1_raw, pedal_calibration.t1_min, pedal_calibration.t1_max);
+    uint16_t t2_clamped = clamp_uint16(t2_raw, pedal_calibration.t2_min, pedal_calibration.t2_max);
+    uint16_t b1_clamped = clamp_uint16(b1_raw, pedal_calibration.b1_min, pedal_calibration.b1_max);
+    uint16_t b2_clamped = clamp_uint16(b2_raw, pedal_calibration.b2_min, pedal_calibration.b2_max);
 
     // Normalize pedal signals to the 0-4095 range while preserving a linear relationship
     t1_final = normalize(t1_clamped, pedal_calibration.t1_min, pedal_calibration.t1_max);
@@ -103,7 +102,7 @@ void pedalsPeriodic(void) {
     }
 
     // Check for APPS sensor deviations (10%)
-    setFault(ID_IMPLAUS_DETECTED_FAULT, ABS((int16_t)t1_final - (int16_t)t2_final));
+    setFault(ID_IMPLAUS_DETECTED_FAULT, abs_int16((int16_t)t1_final - (int16_t)t2_final));
 
     // Update the pedal values for external use
     pedal_values.throttle = t1_final;

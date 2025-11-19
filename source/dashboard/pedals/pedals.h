@@ -18,7 +18,6 @@
 #include "common/psched/psched.h"
 
 /* Module Includes */
-#include <stdint.h>
 
 #include "can_parse.h"
 

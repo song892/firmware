@@ -2,6 +2,7 @@
 
 #include <string.h>
 
+#include "common_defs.h"
 #include "main.h"
 #include "wheel_speeds.h"
 
@@ -214,13 +215,13 @@ void carPeriodic() {
             requested_tv_mode = VCU_MODE_INVALID;
 
             if (!can_data.filt_throttle_brake.stale)
-                t_req_pedal = (float)CLAMP(can_data.filt_throttle_brake.throttle, 0, 4095);
+                t_req_pedal = (float)clamp_uint16(can_data.filt_throttle_brake.throttle, 0, 4095);
 
             if (!can_data.drive_modes.stale && !can_data.VCU_torques_speeds.stale) {
                 requested_tv_mode = can_data.VCU_torques_speeds.VCU_mode;
-                t_req_tv_l        = CLAMP(can_data.VCU_torques_speeds.TO_VT_left, 0, MAX_TV_TORQUE_REQUEST);
-                t_req_tv_r        = CLAMP(can_data.VCU_torques_speeds.TO_VT_right, 0, MAX_TV_TORQUE_REQUEST);
-                t_req_equal       = CLAMP(can_data.VCU_torques_speeds.TO_PT_equal, 0, MAX_TV_TORQUE_REQUEST);
+                t_req_tv_l        = clamp_int16(can_data.VCU_torques_speeds.TO_VT_left, 0, MAX_TV_TORQUE_REQUEST);
+                t_req_tv_r        = clamp_int16(can_data.VCU_torques_speeds.TO_VT_right, 0, MAX_TV_TORQUE_REQUEST);
+                t_req_equal       = clamp_int16(can_data.VCU_torques_speeds.TO_PT_equal, 0, MAX_TV_TORQUE_REQUEST);
             } else {
                 requested_tv_mode = VCU_MODE_INVALID;
                 any_tv_msg_stale  = true;
@@ -278,8 +279,8 @@ void carPeriodic() {
                     // Any algorithm or electronic control unit that can adjust the
                     // requested wheel torque may only lower the total driver
                     // requested torque and must not increase it
-                    temp_t_req.torque_left  = CLAMP(temp_t_req.torque_left, 0, t_req_pedal);
-                    temp_t_req.torque_right = CLAMP(temp_t_req.torque_right, 0, t_req_pedal);
+                    temp_t_req.torque_left  = clamp_float(temp_t_req.torque_left, 0, t_req_pedal);
+                    temp_t_req.torque_right = clamp_float(temp_t_req.torque_right, 0, t_req_pedal);
                     break;
                 case CAR_TORQUE_TV_TEST:
                     switch (requested_tv_mode) {
@@ -310,8 +311,8 @@ void carPeriodic() {
                     // Any algorithm or electronic control unit that can adjust the
                     // requested wheel torque may only lower the total driver
                     // requested torque and must not increase it
-                    temp_t_req.torque_left  = CLAMP(temp_t_req.torque_left, 0, t_req_pedal);
-                    temp_t_req.torque_right = CLAMP(temp_t_req.torque_right, 0, t_req_pedal);
+                    temp_t_req.torque_left  = clamp_float(temp_t_req.torque_left, 0, t_req_pedal);
+                    temp_t_req.torque_right = clamp_float(temp_t_req.torque_right, 0, t_req_pedal);
                     SEND_SIMULATED_TV(temp_t_req.torque_left, temp_t_req.torque_right);
                     temp_t_req.torque_left  = t_req_pedal;
                     temp_t_req.torque_right = t_req_pedal;
@@ -327,8 +328,8 @@ void carPeriodic() {
             }
 
             // Enforce range
-            temp_t_req.torque_left  = CLAMP(temp_t_req.torque_left, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
-            temp_t_req.torque_right = CLAMP(temp_t_req.torque_right, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
+            temp_t_req.torque_left  = clamp_float(temp_t_req.torque_left, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
+            temp_t_req.torque_right = clamp_float(temp_t_req.torque_right, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
 
             // Disable Regenerative Braking
             if (!car.regen_enabled) {
@@ -353,7 +354,7 @@ void carPeriodic() {
         float t_req_pedal = 0;
 
         if (!can_data.filt_throttle_brake.stale)
-            t_req_pedal = (float)CLAMP(can_data.filt_throttle_brake.throttle, 0, 4095);
+            t_req_pedal = (float)clamp_uint16(can_data.filt_throttle_brake.throttle, 0, 4095);
 
         torqueRequest_t temp_t_req;
         // Register an INTENTIONAL press of throttle and hold this state untill commanded otherwise
@@ -371,8 +372,8 @@ void carPeriodic() {
         }
 
         // Enforce range
-        temp_t_req.torque_left  = CLAMP(temp_t_req.torque_left, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
-        temp_t_req.torque_right = CLAMP(temp_t_req.torque_right, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
+        temp_t_req.torque_left  = clamp_float(temp_t_req.torque_left, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
+        temp_t_req.torque_right = clamp_float(temp_t_req.torque_right, MIN_DRIVER_TORQUE_REQUEST, MAX_DRIVER_TORQUE_REQUEST);
 
         // Disable Regenerative Braking
         if (!car.regen_enabled) {

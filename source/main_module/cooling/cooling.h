@@ -14,7 +14,6 @@
 
 #include <float.h>
 #include <math.h>
-#include <stdbool.h>
 
 #include "can_parse.h"
 #include "car.h"

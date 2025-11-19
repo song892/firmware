@@ -73,7 +73,7 @@ void coolingPeriodic() {
 
     // Cooling Loop
     // setFault(ID_BAT_COOL_LOOP_HIGH_FAULT, MAX(cooling.bat_therm_in_C, cooling.bat_therm_out_C));
-    setFault(ID_DT_COOL_LOOP_HIGH_FAULT, MAX(cooling.dt_therm_in_C, cooling.dt_therm_out_C));
+    setFault(ID_DT_COOL_LOOP_HIGH_FAULT, max_int8(cooling.dt_therm_in_C, cooling.dt_therm_out_C));
 
     // Disconnect Faults
     // DT
@@ -82,7 +82,7 @@ void coolingPeriodic() {
 
     // Cooling Loop
     // setFault(ID_BATT_CL_DISC_FAULT, MIN(cooling.bat_therm_in_C, cooling.bat_therm_out_C));
-    setFault(ID_DT_CL_DISC_FAULT, MIN(cooling.dt_therm_in_C, cooling.dt_therm_out_C));
+    setFault(ID_DT_CL_DISC_FAULT, min_int8(cooling.dt_therm_in_C, cooling.dt_therm_out_C));
 }
 
 float rawThermtoCelcius(uint16_t t, float a, float b, uint16_t r1) {

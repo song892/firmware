@@ -16,7 +16,6 @@
 #include "common/common_defs/common_defs.h"
 #include "common/phal_L4/gpio/gpio.h"
 #include "common/phal_L4/i2c/i2c.h"
-#include "stdbool.h"
 #include "stddef.h"
 
 // Defines

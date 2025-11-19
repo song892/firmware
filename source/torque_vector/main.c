@@ -1,7 +1,6 @@
 #include "main.h"
 
 #include <math.h>
-#include <stdint.h>
 #include <string.h>
 
 #include "bmi088.h"

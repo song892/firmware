@@ -92,8 +92,8 @@ static void calculate_cooling_periodic() {
 
 void cooling_driver_request_CALLBACK(CanParsedData_t* msg_data_a) {
     // Only receive fan speed values from dash now
-    cr.fan1_speed = CLAMP(can_data.cooling_driver_request.batt_fan, 0, 100);
-    cr.fan2_speed = CLAMP(can_data.cooling_driver_request.dt_fan, 0, 100);
+    cr.fan1_speed = clamp_uint8(can_data.cooling_driver_request.batt_fan, 0, 100);
+    cr.fan2_speed = clamp_uint8(can_data.cooling_driver_request.dt_fan, 0, 100);
     //cr.pump1_status = can_data.cooling_driver_request.dt_pump; // determine if pumps are on or off
     //cr.pump2_status = can_data.cooling_driver_request.batt_pump;
     //cr.aux_status = can_data.cooling_driver_request.batt_pump2;

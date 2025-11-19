@@ -39,7 +39,7 @@ void initTMU() {
 }
 
 uint8_t readTemps() {
-    static int curr_therm; // current thermistor counter variable
+    static int16_t curr_therm; // current thermistor counter variable
 
     for (uint8_t module = 0; module < NUM_MODULES; module++) {
         // Grab the left plate and right plate addresses
@@ -63,11 +63,11 @@ uint8_t readTemps() {
         }
 
         // Populate max temp of current run
-        left_readings->max_temp  = MAX(left_readings->max_temp, left_readings->temp_readings[curr_therm]);
-        right_readings->max_temp = MAX(right_readings->max_temp, right_readings->temp_readings[curr_therm]);
+        left_readings->max_temp  = max_int16(left_readings->max_temp, left_readings->temp_readings[curr_therm]);
+        right_readings->max_temp = max_int16(right_readings->max_temp, right_readings->temp_readings[curr_therm]);
 
-        left_readings->min_temp  = MIN(left_readings->min_temp, left_readings->temp_readings[curr_therm]);
-        right_readings->min_temp = MIN(right_readings->min_temp, right_readings->temp_readings[curr_therm]);
+        left_readings->min_temp  = min_int16(left_readings->min_temp, left_readings->temp_readings[curr_therm]);
+        right_readings->min_temp = min_int16(right_readings->min_temp, right_readings->temp_readings[curr_therm]);
 
         left_readings->avg_temp += left_readings->temp_readings[curr_therm];
         right_readings->avg_temp += right_readings->temp_readings[curr_therm];
@@ -96,8 +96,8 @@ uint8_t readTemps() {
             tmu_info_t* left_readings  = &tmu.module_temps[module].left_readings;
             tmu_info_t* right_readings = &tmu.module_temps[module].right_readings;
 
-            tmu.module_temps[module].total_max_temp = MAX(left_readings->max_temp, right_readings->min_temp);
-            tmu.module_temps[module].total_min_temp = MIN(left_readings->min_temp, right_readings->min_temp);
+            tmu.module_temps[module].total_max_temp = max_int16(left_readings->max_temp, right_readings->min_temp);
+            tmu.module_temps[module].total_min_temp = min_int16(left_readings->min_temp, right_readings->min_temp);
             tmu.module_temps[module].total_avg_temp = (left_readings->avg_temp + right_readings->avg_temp) / THERM_PER_MODULE;
         }
 
@@ -114,8 +114,8 @@ uint8_t readTemps() {
         SEND_MOD_CELL_TEMP_MAX_D_E(module_four->total_max_temp, module_five->total_max_temp);
         SEND_MOD_CELL_TEMP_MIN_A_B_C(module_one->total_min_temp, module_two->total_min_temp, module_three->total_min_temp);
         SEND_MOD_CELL_TEMP_MIN_D_E(module_four->total_min_temp, module_five->total_min_temp);
-        int16_t max_temp = MAX(MAX(MAX(module_one->total_max_temp, module_two->total_max_temp), MAX(module_three->total_max_temp, module_four->total_max_temp)), module_five->total_max_temp);
-        int16_t min_temp = MIN(MIN(MIN(module_one->total_min_temp, module_two->total_min_temp), MIN(module_three->total_min_temp, module_four->total_min_temp)), module_five->total_min_temp);
+        int16_t max_temp = max_int16(max_int16(max_int16(module_one->total_max_temp, module_two->total_max_temp), max_int16(module_three->total_max_temp, module_four->total_max_temp)), module_five->total_max_temp);
+        int16_t min_temp = min_int16(min_int16(min_int16(module_one->total_min_temp, module_two->total_min_temp), min_int16(module_three->total_min_temp, module_four->total_min_temp)), module_five->total_min_temp);
         SEND_MAX_CELL_TEMP(max_temp);
         SEND_NUM_THERM_BAD(module_one->left_readings.num_bad, module_one->left_readings.num_bad, module_two->left_readings.num_bad, module_two->left_readings.num_bad, module_three->left_readings.num_bad, module_three->left_readings.num_bad, module_four->left_readings.num_bad, module_four->left_readings.num_bad, module_five->left_readings.num_bad, module_five->left_readings.num_bad);
         setFault(ID_PACK_TEMP_FAULT, max_temp);

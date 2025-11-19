@@ -12,9 +12,6 @@
 
 #include "bmi088.h"
 
-#include <stdbool.h>
-#include <stdint.h>
-
 #include "common/phal/spi.h"
 #include "common_defs.h"
 #include "main.h"
@@ -174,9 +171,9 @@ bool BMI088_readGyro(BMI088_Handle_t *bmi) {
     raw_y = (((int16_t)rx_buffer[4]) << 8) | rx_buffer[3];
     raw_z = (((int16_t)rx_buffer[6]) << 8) | rx_buffer[5];
 
-    int16_t max_raw = MAX(MAX(raw_x, raw_y), raw_z);
-    bool range_up   = bmi->enableDynamicRange && (ABS(max_raw) >= 32000); // int16_t range is -32,768 to +32,767
-    bool range_down = bmi->enableDynamicRange && (ABS(max_raw) <= 1000);
+    int16_t max_raw = max_int16(max_int16(raw_x, raw_y), raw_z);
+    bool range_up   = bmi->enableDynamicRange && (abs_int16(max_raw) >= 32000); // int16_t range is -32,768 to +32,767
+    bool range_down = bmi->enableDynamicRange && (abs_int16(max_raw) <= 1000);
 
     // Convert raw values into physical values based on range
     // Decimal is fixed in the first place

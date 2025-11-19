@@ -1,7 +1,6 @@
 #include "lcd.h"
 
 #include <stddef.h>
-#include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -531,11 +530,11 @@ void calibrationTelemetryUpdate() {
     NXT_setTextFormatted(CALIBRATION_THROTTLE1_VAL, "%d", raw_adc_values.t1);
     NXT_setTextFormatted(CALIBRATION_THROTTLE2_VAL, "%d", raw_adc_values.t2);
 
-    uint16_t brake_diff = ABS(raw_adc_values.b1 - raw_adc_values.b2);
+    uint16_t brake_diff = abs_diff_uint16(raw_adc_values.b1 - raw_adc_values.b2);
     uint16_t brake_dev  = (brake_diff * 1000) / 4095.0;
     NXT_setValue(CALIBRATION_BRAKE_DEV_VAL, brake_dev);
 
-    uint16_t throttle_diff = ABS(raw_adc_values.t1 - raw_adc_values.t2);
+    uint16_t throttle_diff = abs_diff_uint16(raw_adc_values.t1 - raw_adc_values.t2);
     uint16_t throttle_dev  = (throttle_diff * 1000) / 4095.0;
     NXT_setValue(CALIBRATION_THROTTLE_DEV_VAL, throttle_dev);
 
@@ -1117,8 +1116,8 @@ void raceTelemetryUpdate() {
         NXT_setText(MOT_TEMP, "SB");
         NXT_setText(MC_TEMP, "SB");
     } else {
-        uint8_t motor_temp      = MAX(can_data.INVA_TEMPS.AMK_MotorTemp, can_data.INVB_TEMPS.AMK_MotorTemp) / 10;
-        uint8_t controller_temp = MAX(can_data.INVA_TEMPS.AMK_IGBTTemp, can_data.INVB_TEMPS.AMK_IGBTTemp) / 10;
+        uint8_t motor_temp      = max_int16(can_data.INVA_TEMPS.AMK_MotorTemp, can_data.INVB_TEMPS.AMK_MotorTemp) / 10;
+        uint8_t controller_temp = max_int16(can_data.INVA_TEMPS.AMK_IGBTTemp, can_data.INVB_TEMPS.AMK_IGBTTemp) / 10;
 
         NXT_setTextFormatted(MOT_TEMP, "%dC", motor_temp);
         NXT_setTextFormatted(MC_TEMP, "%dC", controller_temp);
@@ -1131,7 +1130,7 @@ void raceTelemetryUpdate() {
     } else if (can_data.INVA_CRIT.stale) {
         NXT_setText(AMK_MOTOR_OVERLOAD, "SB");
     } else {
-        uint16_t motor_overload = MAX(can_data.INVA_CRIT.AMK_DisplayOverloadMotor, can_data.INVB_CRIT.AMK_DisplayOverloadMotor) * 10;
+        uint16_t motor_overload = max_uint16(can_data.INVA_CRIT.AMK_DisplayOverloadMotor, can_data.INVB_CRIT.AMK_DisplayOverloadMotor) * 10;
         // uint16_t motor_overload = 77;
 
         NXT_setTextFormatted(AMK_MOTOR_OVERLOAD, "%d%", motor_overload);

@@ -94,7 +94,7 @@ bool PHAL_initUSART(usart_init_t* handle, const uint32_t fck) {
 
     //Calculate DIV_Fraction value, round to nearest real number, then acquire carry value if div_fraction > 4bits
     div_fraction = (over8 * (div % 100));
-    div_fraction = ((div_fraction > 50) ? ROUNDUP(div_fraction, 100) : ROUNDDOWN(div_fraction, 100)) / 100;
+    div_fraction = ((div_fraction > 50) ? round_up_uint32(div_fraction, 100) : round_down_uint32(div_fraction, 100)) / 100;
     if (div_fraction > 15 && handle->ovsample == OV_16) {
         carry        = div_fraction - 15;
         div_fraction = 15;

@@ -9,6 +9,7 @@
  *
  */
 #include "common/phal_L4/spi/spi.h"
+#include "common_defs.h"
 
 extern uint32_t APB2ClockRateHz;
 extern uint32_t APB1ClockRateHz;
@@ -41,7 +42,7 @@ bool PHAL_SPI_init(SPI_InitConfig_t* cfg) {
 
     // Data Size
     cfg->periph->CR2 &= ~(SPI_CR2_DS_Msk);
-    cfg->periph->CR2 |= (CLAMP(cfg->data_len, 4, 16) - 1) << SPI_CR2_DS_Pos;
+    cfg->periph->CR2 |= (clamp_uint8(cfg->data_len, 4, 16) - 1) << SPI_CR2_DS_Pos;
 
     // RX Fifo full on 8 bits
     cfg->periph->CR2 |= SPI_CR2_FRXTH;
@@ -51,11 +52,11 @@ bool PHAL_SPI_init(SPI_InitConfig_t* cfg) {
     // Divisor is a power of 2, find the closest power of 2 limited to log2(256)
     uint32_t f_div = 0;
     if (cfg->periph == SPI1)
-        f_div = LOG2_DOWN(APB2ClockRateHz / cfg->data_rate) - 1;
+        f_div = log2_up(APB2ClockRateHz / cfg->data_rate) - 1;
     // Both SPI1 and SPI2 are on APB1
     else
-        f_div = LOG2_DOWN(APB1ClockRateHz / cfg->data_rate) - 1;
-    f_div = CLAMP(f_div, 0, 0b111);
+        f_div = log2_down(APB1ClockRateHz / cfg->data_rate) - 1;
+    f_div = clamp_uint32(f_div, 0, 0b111);
     cfg->periph->CR1 &= ~SPI_CR1_BR_Msk;
     cfg->periph->CR1 |= f_div << SPI_CR1_BR_Pos;
 

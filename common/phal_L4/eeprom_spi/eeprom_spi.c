@@ -208,7 +208,7 @@ int mapMem(uint8_t* addr, uint16_t len, uint8_t* fname, bool bcmp) {
     ee_memcpy(fname, &mem.phys.filename[i * NAME_LEN], NAME_LEN);
     mem.phys.mem_size[i] = len;
     mem.phys.bcmp[i]     = bcmp;
-    mem.phys.pg_bound[i] = (i == 0) ? MACRO_PG_SIZE : ROUNDUP(mem.phys.pg_bound[i - 1] + mem.phys.mem_size[i - 1], MICRO_PG_SIZE);
+    mem.phys.pg_bound[i] = (i == 0) ? MACRO_PG_SIZE : round_up_uint16(mem.phys.pg_bound[i - 1] + mem.phys.mem_size[i - 1], MICRO_PG_SIZE);
     mem.pg_addr[i]       = addr;
     mem.pg_size[i]       = len;
     ee_request_flush_physical();

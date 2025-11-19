@@ -4,7 +4,6 @@
 #include "main.h"
 #include "vcu.h"
 #include <math.h>
-#include <stdint.h>
  
 void vcu_pp(fVCU_struct *fVCU, xVCU_struct *xVCU, GPS_Handle_t *gps, BMI088_Handle_t *bmi)
 {
@@ -51,11 +50,11 @@ void vcu_pp(fVCU_struct *fVCU, xVCU_struct *xVCU, GPS_Handle_t *gps, BMI088_Hand
     xVCU->AV_RAW[1]     = (bmi->data.gyro_y); /* Incoming data is rad/s */
     xVCU->AV_RAW[2]     = (bmi->data.gyro_z); /* Incoming data is rad/s */
     xVCU->IB_RAW        = (can_data.orion_currents_volts.pack_current * 0.1); /* Incoming is 10*A out of battery */
-    xVCU->MT_RAW        = (MAX((can_data.INVA_TEMPS.AMK_MotorTemp), (can_data.INVB_TEMPS.AMK_MotorTemp)) * 0.1); /* incoming is 10*motor temp*/
-    xVCU->CT_RAW        = (MAX((can_data.INVA_TEMPS.AMK_IGBTTemp), (can_data.INVB_TEMPS.AMK_IGBTTemp)) * 0.1); /* incoming is 10*controller igbt temp*/
-    xVCU->IT_RAW        = (MAX((can_data.INVA_TEMPS.AMK_InverterTemp), (can_data.INVB_TEMPS.AMK_InverterTemp)) * 0.1); /* incoming is 10*inverter cold plate temp*/
-    xVCU->MC_RAW        = (MAX((can_data.INVA_CRIT.AMK_DisplayOverloadMotor), (can_data.INVB_CRIT.AMK_DisplayOverloadMotor)) * 0.1); /* incoming data is 10*% */
-    xVCU->IC_RAW        = (MAX((can_data.INVA_CRIT.AMK_DisplayOverloadInverter), (can_data.INVB_CRIT.AMK_DisplayOverloadInverter)) * 0.1); /* incoming data is 10*% */
+    xVCU->MT_RAW        = (max_int16((can_data.INVA_TEMPS.AMK_MotorTemp), (can_data.INVB_TEMPS.AMK_MotorTemp)) * 0.1); /* incoming is 10*motor temp*/
+    xVCU->CT_RAW        = (max_int16((can_data.INVA_TEMPS.AMK_IGBTTemp), (can_data.INVB_TEMPS.AMK_IGBTTemp)) * 0.1); /* incoming is 10*controller igbt temp*/
+    xVCU->IT_RAW        = (max_int16((can_data.INVA_TEMPS.AMK_InverterTemp), (can_data.INVB_TEMPS.AMK_InverterTemp)) * 0.1); /* incoming is 10*inverter cold plate temp*/
+    xVCU->MC_RAW        = (max_uint16((can_data.INVA_CRIT.AMK_DisplayOverloadMotor), (can_data.INVB_CRIT.AMK_DisplayOverloadMotor)) * 0.1); /* incoming data is 10*% */
+    xVCU->IC_RAW        = (max_uint16((can_data.INVA_CRIT.AMK_DisplayOverloadInverter), (can_data.INVB_CRIT.AMK_DisplayOverloadInverter)) * 0.1); /* incoming data is 10*% */
     xVCU->BT_RAW        = (can_data.max_cell_temp.max_temp * 0.1); /* Incoming is 10*deg C */
     xVCU->AG_RAW[0]     = (bmi->data.accel_x); /* Incoming data is m/s^2 */
     xVCU->AG_RAW[1]     = (bmi->data.accel_y); /* Incoming data is m/s^2 */
