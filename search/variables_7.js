@@ -1,23 +1,4 @@
 var searchData=
 [
-  ['gb_5ftherm_5fl_5fc_0',['gb_therm_l_c',['../structCooling__t.html#a099a7c58736f00d1e2a220df05d7dc5c',1,'Cooling_t']]],
-  ['gb_5ftherm_5fr_5fc_1',['gb_therm_r_c',['../structCooling__t.html#af4b1a542b7a0b9476f42d4e24e551a41',1,'Cooling_t']]],
-  ['gpio_5fconfig_2',['gpio_config',['../a__box_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../bootloader_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../daq_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../dashboard_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../onboarding__26_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;onboarding_26.c'],['../f7__testing_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../source_2g4__testing_2usart_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;usart.c'],['../l4__testing_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../main__module_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../pdu_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../template_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c'],['../torque__vector_2main_8c.html#a60563c6df24a123ae18e090bca85f555',1,'gpio_config:&#160;main.c']]],
-  ['gps_5fhandle_3',['gps_handle',['../torque__vector_2main_8c.html#ac6abf2f20db0202c505795cd1558b56e',1,'main.c']]],
-  ['gps_5frx_5fbuffer_4',['gps_rx_buffer',['../structGPS__Handle__t.html#a6a6fdc7f45be69b9e11dd92e891dbae4',1,'GPS_Handle_t']]],
-  ['gr_5',['gr',['../structpVCU__struct.html#abc3fd73bc315d5b459b2940f52a333b3',1,'pVCU_struct']]],
-  ['green_5fon_6',['green_on',['../struct____attribute____.html#a04538dc1aed4ed1cb18f41c5f89ea019',1,'__attribute__::green_on'],['../l4__testing_2main_8c.html#a3a998ab7e076ba120885f8cbb77beca4',1,'green_on:&#160;main.c']]],
-  ['groundspeed_7',['groundSpeed',['../structNAV__PVT__t.html#a2e9e003fdbd5fbd7ee45aa776a630904',1,'NAV_PVT_t']]],
-  ['gs_5fcf_8',['GS_CF',['../structyVCU__struct.html#a33e5d3248180f8ef3517455f2ddcaa69',1,'yVCU_struct']]],
-  ['gs_5ffflag_9',['GS_FFLAG',['../structfVCU__struct.html#ac494e8ad5197c0510b38b0ace93876a9',1,'fVCU_struct']]],
-  ['gs_5ffflag_5ftrue_10',['GS_FFLAG_True',['../structpVCU__struct.html#a45773141dde1d13b091bd0a13317b24b',1,'pVCU_struct']]],
-  ['gs_5flb_11',['GS_lb',['../structpVCU__struct.html#ab5bf35257ce1cc20c2a101268ea17fd5',1,'pVCU_struct']]],
-  ['gs_5fraw_12',['GS_RAW',['../structxVCU__struct.html#a37baeef44404a6b4711805ce6ccfd121',1,'xVCU_struct']]],
-  ['gs_5fub_13',['GS_ub',['../structpVCU__struct.html#a1c70063aed325bb4265eabd6fd1f3e35',1,'pVCU_struct']]],
-  ['gw_14',['gw',['../structwiz__NetInfo__t.html#a6a78be2d765ba8e6f00ab9570ea6d702',1,'wiz_NetInfo_t']]],
-  ['gyro_5fdatarate_15',['gyro_datarate',['../structBMI088__Handle__t.html#addd17bffaa0828170649e650edf99c06',1,'BMI088_Handle_t']]],
-  ['gyro_5frange_16',['gyro_range',['../structBMI088__Handle__t.html#a40d507743884ed7b0d27d2b8208ca081',1,'BMI088_Handle_t']]],
-  ['gyro_5fx_17',['gyro_x',['../structIMU__data__t.html#aa83953a2ea1ea0ec1d683a12e716b482',1,'IMU_data_t']]],
-  ['gyro_5fy_18',['gyro_y',['../structIMU__data__t.html#a8958e82e47331123345e19bb0e09436d',1,'IMU_data_t']]],
-  ['gyro_5fz_19',['gyro_z',['../structIMU__data__t.html#a1639873b6eef7cdb9458ef49e70eec1e',1,'IMU_data_t']]]
+  ['hw_5fflow_5fctl_0',['hw_flow_ctl',['../structusart__init__t.html#ac36a6ddfa1405916862f19954981bea4',1,'usart_init_t']]]
 ];
